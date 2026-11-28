@@ -25,3 +25,6 @@ mod mock;
 
 #[cfg(any(test, feature = "mock"))]
 pub use mock::MockDatabaseConnection;
+
+#[cfg(test)]
+mod tests;

@@ -5,3 +5,6 @@ pub mod metadata;
 pub mod runner;
 pub mod snapshot;
 pub mod validate;
+
+#[cfg(test)]
+mod history_tests;

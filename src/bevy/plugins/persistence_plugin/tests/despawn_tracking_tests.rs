@@ -4,7 +4,7 @@ use bevy::prelude::*;
 
 use crate::core::session::PersistenceSession;
 
-use super::despawn_tracking::mark_resource_removed;
+use super::super::despawn_tracking::mark_resource_removed;
 
 #[derive(Resource)]
 struct Score;

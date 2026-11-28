@@ -7,7 +7,7 @@ use serde_json::{Value, json};
 
 use crate::core::db::connection::BEVY_PERSISTENCE_DATABASE_INTEGER_FIELD;
 
-use super::integers::*;
+use super::super::integers::*;
 
 /// Every place a persisted integer can sit: plain, in a sequence, as a map
 /// value and inside an `Option`.

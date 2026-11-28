@@ -24,4 +24,4 @@ pub use plugin::{
 pub use runtime::TokioRuntime;
 
 #[cfg(test)]
-mod despawn_tracking_tests;
+mod tests;

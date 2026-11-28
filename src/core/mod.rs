@@ -8,4 +8,4 @@ pub mod session;
 pub mod versioning;
 
 #[cfg(test)]
-mod integers_tests;
+mod tests;
