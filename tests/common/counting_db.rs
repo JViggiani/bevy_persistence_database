@@ -45,13 +45,6 @@ impl DatabaseConnection for CountingDbConnection {
         self.inner.execute_documents(spec)
     }
 
-    fn execute_documents_sync(
-        &self,
-        spec: &PersistenceQuerySpecification,
-    ) -> Result<Vec<Value>, PersistenceError> {
-        self.inner.execute_documents_sync(spec)
-    }
-
     fn execute_transaction(
         &self,
         operations: Vec<TransactionOperation>,

@@ -5,7 +5,7 @@ use bevy_persistence_database_derive::persist;
 use serde_json::json;
 
 use crate::bevy::plugins::persistence_plugin::{PersistencePluginConfig, TokioRuntime};
-use crate::core::db::{MockDatabaseConnection, connection::DatabaseConnectionResource};
+use crate::core::db::{connection::DatabaseConnectionResource, test_support::MockDatabaseConnection};
 use crate::core::persist::Persist;
 use crate::core::session::PersistenceSession;
 

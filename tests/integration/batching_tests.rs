@@ -8,8 +8,8 @@ use bevy_persistence_database::bevy::plugins::persistence_plugin::{
 };
 use bevy_persistence_database::core::db::{
     BEVY_PERSISTENCE_DATABASE_BEVY_TYPE_FIELD, BEVY_PERSISTENCE_DATABASE_METADATA_FIELD,
-    BEVY_PERSISTENCE_DATABASE_VERSION_FIELD, DocumentKind, MockDatabaseConnection,
-    PersistenceError, TransactionOperation,
+    BEVY_PERSISTENCE_DATABASE_VERSION_FIELD, DocumentKind, PersistenceError,
+    TransactionOperation, test_support::MockDatabaseConnection,
 };
 use bevy_persistence_database::core::session::commit_sync;
 use bevy_persistence_database_derive::db_matrix_test;

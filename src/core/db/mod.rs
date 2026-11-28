@@ -21,10 +21,7 @@ pub use arango_connection::{
 pub use postgres_connection::PostgresDbConnection;
 
 #[cfg(any(test, feature = "mock"))]
-mod mock;
-
-#[cfg(any(test, feature = "mock"))]
-pub use mock::MockDatabaseConnection;
+pub mod test_support;
 
 #[cfg(test)]
 mod tests;

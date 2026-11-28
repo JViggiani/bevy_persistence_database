@@ -209,10 +209,8 @@ impl TransactionOperation {
 
 /// Abstracts database operations via async returns but remains object-safe.
 ///
-/// When built with `--features mock` or for unit tests, `MockDatabaseConnection` is
-/// generated via `mockall`. The attribute must live on this trait — mockall cannot
-/// mock an externally defined trait without duplicating every method.
-#[cfg_attr(any(test, feature = "mock"), mockall::automock)]
+/// Its test double, `MockDatabaseConnection`, lives in the folder's
+/// `test_support` (unit tests and feature `mock`).
 pub trait DatabaseConnection: Send + Sync + std::fmt::Debug {
     /// Returns the name of the field used as the primary key for documents.
     /// The backend must include this field in any full-document results.
@@ -229,15 +227,6 @@ pub trait DatabaseConnection: Send + Sync + std::fmt::Debug {
         &self,
         spec: &PersistenceQuerySpecification,
     ) -> BoxFuture<'static, Result<Vec<Value>, PersistenceError>>;
-
-    /// Synchronous variant for tests/system-param runtime.
-    /// Default implementation just panics - implementations should override this
-    fn execute_documents_sync(
-        &self,
-        _spec: &PersistenceQuerySpecification,
-    ) -> Result<Vec<Value>, PersistenceError> {
-        panic!("execute_documents_sync not implemented");
-    }
 
     fn execute_transaction(
         &self,

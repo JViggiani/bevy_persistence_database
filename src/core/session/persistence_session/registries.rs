@@ -526,18 +526,6 @@ impl PersistenceSession {
         }
     }
 
-    /// Deserialize one persisted resource during load (no version cache update).
-    ///
-    /// Prefer [`Self::materialize_resource`] for values read from the database;
-    /// this is for manual or test application of a JSON blob.
-    pub fn deserialize_resource_by_name(
-        &mut self,
-        world: &mut World,
-        name: &str,
-        value: Value,
-    ) -> Result<(), PersistenceError> {
-        self.hydrate_resource(world, name, value)
-    }
     pub(crate) fn relationship_type_name(&self, type_id: &TypeId) -> Option<&'static str> {
         self.relationships.type_id_to_name.get(type_id).copied()
     }

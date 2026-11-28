@@ -21,7 +21,6 @@ use arangors::{
 };
 use futures::FutureExt;
 use futures::future::BoxFuture;
-use once_cell::sync::Lazy;
 use serde_json::Value;
 use std::collections::HashMap;
 use std::fmt;
@@ -639,14 +638,6 @@ async fn apply_kind_operations<C: ClientExt>(
     Ok(())
 }
 
-// Shared multi-thread runtime for sync operations (avoid per-call runtimes)
-static SYNC_RT: Lazy<tokio::runtime::Runtime> = Lazy::new(|| {
-    tokio::runtime::Builder::new_multi_thread()
-        .enable_all()
-        .build()
-        .expect("Failed to build sync Tokio runtime")
-});
-
 impl DatabaseConnection for ArangoDbConnection {
     fn document_key_field(&self) -> &'static str {
         "_key"
@@ -728,39 +719,6 @@ impl DatabaseConnection for ArangoDbConnection {
                     .map_err(|e| PersistenceError::new(e.to_string()))?;
                 Ok(result)
             }
-        })
-    }
-
-    fn execute_documents_sync(
-        &self,
-        spec: &PersistenceQuerySpecification,
-    ) -> Result<Vec<Value>, PersistenceError> {
-        let spec = spec.clone();
-        let mut bind_vars = HashMap::new();
-        insert_store_bind(&mut bind_vars, &spec.store);
-        let filter = Self::build_filter_static(&spec, &mut bind_vars, self.document_key_field());
-        let aql = Self::build_documents_aql(&spec, &filter, self.document_key_field());
-        SYNC_RT.block_on(async {
-            let db = self
-                .db
-                .read()
-                .map(|guard| guard.clone())
-                .map_err(|_| PersistenceError::new("failed to acquire read lock for db"))?;
-
-            self.ensure_collection_cached(&db, &spec.store).await?;
-            let query = AqlQuery::builder()
-                .query(&aql)
-                .bind_vars(
-                    bind_vars
-                        .iter()
-                        .map(|(k, v)| (k.as_str(), v.clone()))
-                        .collect(),
-                )
-                .build();
-
-            db.aql_query(query)
-                .await
-                .map_err(|e| PersistenceError::new(e.to_string()))
         })
     }
 

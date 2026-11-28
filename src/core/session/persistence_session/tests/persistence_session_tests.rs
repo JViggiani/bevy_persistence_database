@@ -20,7 +20,7 @@ use crate::{
     },
 };
 
-use super::*;
+use super::super::*;
 
 fn setup() {
     // No-op: with the linkme-based registry, entries are immutable static data
@@ -69,7 +69,7 @@ fn deserializer_inserts_component() {
 
 #[test]
 // GIVEN a registered resource type
-// WHEN deserialize_resource_by_name applies JSON
+// WHEN hydrate_resource applies JSON
 // THEN the resource is present in the world
 fn deserializer_inserts_resource() {
     setup();
@@ -79,7 +79,7 @@ fn deserializer_inserts_resource() {
     session.register_resource::<MyRes>();
 
     session
-        .deserialize_resource_by_name(&mut world, MyRes::name(), json!({"value": 5}))
+        .hydrate_resource(&mut world, MyRes::name(), json!({"value": 5}))
         .unwrap();
 
     assert_eq!(world.resource::<MyRes>().value, 5);
@@ -117,7 +117,7 @@ fn resource_serializer_compacts_when_over_threshold() {
 
     let mut loaded = World::new();
     session
-        .deserialize_resource_by_name(&mut loaded, BigRes::name(), value)
+        .hydrate_resource(&mut loaded, BigRes::name(), value)
         .unwrap();
     assert_eq!(
         loaded.resource::<BigRes>().values.len(),

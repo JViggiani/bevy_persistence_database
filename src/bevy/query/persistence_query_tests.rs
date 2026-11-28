@@ -8,11 +8,12 @@ use serde_json::json;
 
 use crate::bevy::plugins::persistence_plugin::PersistencePluginCore;
 use crate::core::db::{
-    DatabaseConnection, MockDatabaseConnection,
+    DatabaseConnection,
     connection::{
         BEVY_PERSISTENCE_DATABASE_BEVY_TYPE_FIELD, BEVY_PERSISTENCE_DATABASE_METADATA_FIELD,
         BEVY_PERSISTENCE_DATABASE_VERSION_FIELD, DocumentKind, PersistenceError,
     },
+    test_support::MockDatabaseConnection,
 };
 use crate::core::persist::Persist;
 use crate::core::session::PersistenceSession;
