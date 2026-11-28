@@ -3,6 +3,8 @@
 //! integration tests. A trait method added or changed without its line here
 //! fails to compile.
 
+use std::fmt;
+
 use futures::future::BoxFuture;
 use mockall::mock;
 use serde_json::Value;
@@ -74,5 +76,12 @@ mock! {
             &self,
             spec: &EdgeQuerySpecification,
         ) -> BoxFuture<'static, Result<Vec<EdgeDocument>, PersistenceError>>;
+    }
+}
+
+/// The trait's `Debug` bound: the mock prints its name only.
+impl fmt::Debug for MockDatabaseConnection {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str("MockDatabaseConnection")
     }
 }

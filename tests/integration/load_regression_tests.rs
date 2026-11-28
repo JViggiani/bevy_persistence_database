@@ -4,7 +4,7 @@ use crate::common::{Health, TEST_STORE, setup_test_app};
 use bevy::prelude::With;
 use bevy::prelude::*;
 use bevy_persistence_database::bevy::params::query::PersistentQuery;
-use bevy_persistence_database::core::db::MockDatabaseConnection;
+use bevy_persistence_database::core::db::test_support::MockDatabaseConnection;
 use bevy_persistence_database::core::session::commit_sync;
 use bevy_persistence_database_derive::db_matrix_test;
 use std::sync::Arc;

@@ -2,7 +2,7 @@ use crate::common::*;
 use bevy::prelude::*;
 use bevy_persistence_database::bevy::components::Guid;
 use bevy_persistence_database::bevy::plugins::persistence_plugin::CommitStatus;
-use bevy_persistence_database::core::db::{MockDatabaseConnection, PersistenceError};
+use bevy_persistence_database::core::db::{PersistenceError, test_support::MockDatabaseConnection};
 use bevy_persistence_database::core::persist::Persist;
 use bevy_persistence_database::core::session::{PersistenceSession, commit_sync};
 use bevy_persistence_database_derive::{db_matrix_test, persist};
