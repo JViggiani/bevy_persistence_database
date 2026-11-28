@@ -20,12 +20,7 @@ use crate::{
     },
 };
 
-use super::super::*;
-
-fn setup() {
-    // No-op: with the linkme-based registry, entries are immutable static data
-    // resolved at link time and do not accumulate across test runs.
-}
+use super::super::session::PersistenceSession;
 
 #[persist(resource)]
 struct MyRes {
@@ -41,7 +36,6 @@ struct MyComp {
 // WHEN no mutations have occurred
 // THEN dirty and despawned sets are empty
 fn new_session_is_empty() {
-    setup();
     let mut session = PersistenceSession::new();
     let state = session.take_dirty_state();
     assert!(state.dirty_entity_components.is_empty());
@@ -53,7 +47,6 @@ fn new_session_is_empty() {
 // WHEN hydrate_entity_component applies JSON
 // THEN the component is inserted on the entity
 fn deserializer_inserts_component() {
-    setup();
     let mut world = World::new();
     let entity = world.spawn_empty().id();
 
@@ -72,7 +65,6 @@ fn deserializer_inserts_component() {
 // WHEN hydrate_resource applies JSON
 // THEN the resource is present in the world
 fn deserializer_inserts_resource() {
-    setup();
     let mut world = World::new();
 
     let mut session = PersistenceSession::new();
@@ -90,7 +82,6 @@ fn deserializer_inserts_resource() {
 // THEN the stored value is a compact envelope that deserializes back
 #[test]
 fn resource_serializer_compacts_when_over_threshold() {
-    setup();
     #[persist(resource)]
     #[derive(Clone, PartialEq, Debug)]
     struct BigRes {
@@ -130,7 +121,6 @@ fn resource_serializer_compacts_when_over_threshold() {
 // WHEN prepare_commit runs
 // THEN it emits a matching DeleteDocument for that resource
 fn prepare_commit_emits_resource_delete_when_marked_despawned() {
-    setup();
     let world = World::new();
 
     let mut session = PersistenceSession::new();
@@ -184,7 +174,6 @@ fn prepare_commit_emits_resource_delete_when_marked_despawned() {
 // WHEN prepare_commit runs
 // THEN CreateDocument includes a preassigned _key
 fn prepare_commit_preassigns_guid_for_new_entity() {
-    setup();
     let mut world = World::new();
 
     let mut session = PersistenceSession::new();
@@ -237,7 +226,6 @@ fn prepare_commit_preassigns_guid_for_new_entity() {
 // WHEN prepare_commit runs
 // THEN CreateDocument uses that Guid as _key
 fn prepare_commit_uses_existing_guid_component_for_new_entity() {
-    setup();
     let mut world = World::new();
 
     let mut session = PersistenceSession::new();
@@ -288,7 +276,6 @@ fn prepare_commit_uses_existing_guid_component_for_new_entity() {
 // WHEN prepare_commit runs
 // THEN UpsertEdges contains the serializer edges
 fn prepare_commit_edge_diff_adds_new_edges() {
-    setup();
     let mut world = World::new();
 
     let mut session = PersistenceSession::new();
@@ -366,7 +353,6 @@ fn prepare_commit_edge_diff_adds_new_edges() {
 // WHEN prepare_commit runs
 // THEN DeleteEdges lists that key
 fn prepare_commit_edge_diff_deletes_removed_edges() {
-    setup();
     let mut world = World::new();
 
     let mut session = PersistenceSession::new();
@@ -434,7 +420,6 @@ fn edge_document_make_key_is_deterministic() {
 // WHEN prepare_commit runs
 // THEN no edge upsert/delete ops are emitted
 fn no_edge_ops_when_relationships_not_dirty() {
-    setup();
     let world = World::new();
 
     let mut session = PersistenceSession::new();
